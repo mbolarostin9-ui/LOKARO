@@ -139,7 +139,7 @@ img {
             rgba(0, 25, 27, 0.35),
             rgba(0, 25, 27, 0.55)
         ),
-        url(./decouverte.webp);
+        url(/decouverte.webp);
 
     background-size: cover;
     background-position: center;
