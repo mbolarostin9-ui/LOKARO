@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LOKARO BEACH | Écotourisme à Taolagnaro</title>
+
+    <meta name="description" content="Découvrez Lokaro Beach à Taolagnaro, Madagascar. Une destination naturelle exceptionnelle pour vivre une expérience touristique authentique.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="#accueil" class="logo">
+                LOKARO<span> BEACH</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#accueil" data-i18n="home">Accueil</a></li>
+                <li><a href="#decouvrir" data-i18n="discover">Découvrir</a></li>
+                <li><a href="#activites" data-i18n="activities">Activités</a></li>
+                <li><a href="#galerie" data-i18n="gallery">Galerie</a></li>
+                <li><a href="#contact" data-i18n="contact">Contact</a></li>
+                <li><a href="#statistiques" data-i18n="statistiques">Statistiques</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <select id="language">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="mg">MG</option>
+                </select>
+
+                <a href="#reservation" class="btn-reserve"
+                   data-i18n="book">Réserver</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Ouvrir le menu">
+                ☰
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- ACCUEIL -->
+    <main>
+
+        <section class="hero" id="accueil">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle" data-i18n="subtitle">
+                    UNE DESTINATION EXCEPTIONNELLE À MADAGASCAR
+                </p>
+
+                <h1 data-i18n="heroTitle">
+                    Découvrez la beauté<br>
+                    préservée de <span>Lokaro</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="heroDescription">
+                    Entre mer turquoise, nature sauvage et
+                    traditions locales, vivez une expérience
+                    inoubliable au cœur de Lokaro.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#decouvrir" class="btn-primary"
+                       data-i18n="explore">
+                        Explorer Lokaro
+                    </a>
+
+                    <a href="#reservation" class="btn-outline"
+                       data-i18n="bookNow">
+                        Réserver maintenant
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-location">
+                TAOLAGNARO · MADAGASCAR
+            </div>
+
+            <div class="scroll-indicator">
+                <span></span>
+                SCROLL POUR DÉCOUVRIR
+            </div>
+
+        </section>
+
+
+       <section class="discover-section" id="decouvrir">
+
+    <div class="discover-container">
+
+        <div class="discover-image">
+            <img src="image/natiora 1 lkr.webp"
+                 alt="Paysage naturel de Lokaro">
+
+            <div class="image-label">
+                <span>DESTINATION NATURELLE</span>
+                <h3>Lokaro Beach</h3>
+            </div>
+        </div>
+
+        <div class="discover-text">
+
+            <span class="section-subtitle" data-i18n="welcome">
+                BIENVENUE À LOKARO
+            </span>
+
+            <h2 data-i18n="discoverTitle">
+                Un paradis naturel à découvrir
+            </h2>
+
+            <p data-i18n="discoverText">
+                Découvrez un lieu unique où la beauté naturelle
+                rencontre l'authenticité de la communauté locale.
+            </p>
+
+            <a href="#activites" class="discover-button">
+                Découvrir nos activités →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ACTIVITES -->
+        <section class="section activities" id="activites">
+
+            <div class="section-heading">
+                <p class="eyebrow">EXPÉRIENCES</p>
+                <h2 data-i18n="activitiesTitle">Nos activités</h2>
+            </div>
+
+            <div class="activity-grid">
+
+                <article class="activity-card">
+                    <div class="activity-image excursion"></div>
+                    <h3 data-i18n="excursion">Excursion</h3>
+                    <p data-i18n="excursionText">
+                        Explorez les paysages magnifiques de Lokaro.
+                    </p>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-image camping"></div>
+                    <h3 data-i18n="camping">Camping</h3>
+                    <p data-i18n="campingText">
+                        Profitez d'une expérience au cœur de la nature.
+                    </p>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-image pirogue"></div>
+                    <h3 data-i18n="pirogue">Pirogue et guide</h3>
+                    <p data-i18n="pirogueText">
+                        Découvrez les environs avec un guide local.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALERIE -->
+        <section class="section" id="galerie">
+
+            <div class="section-heading">
+                <p class="eyebrow">PHOTOS & VIDÉOS</p>
+                <h2 data-i18n="galleryTitle">La beauté de Lokaro</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <img src="image/plage - Copie.jpg" alt="Plage de Lokaro">
+                <img src="image/natiora 1 lkr.webp" alt="Nature de Lokaro">
+                <img src="image/paysage de lkr.webp" alt="Paysage de Lokaro">
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD TOURISTIQUE -->
+
+<section class="dashboard-section" id="statistiques">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+            <div class="dash-brand">
+                <span class="brand-icon">L</span>
+                <div>
+                    <strong>LOKARO</strong>
+                    <small>TOURISM ADMIN</small>
+                </div>
+            </div>
+
+            <p class="sidebar-label">MENU PRINCIPAL</p>
+
+            <a href="#statistiques" class="dash-link active">▦ Vue générale</a>
+            <a href="#statistiques" class="dash-link">◷ Statistiques</a>
+            <a href="#statistiques" class="dash-link">♙ Visiteurs</a>
+            <a href="#statistiques" class="dash-link">▤ Rapports</a>
+
+            <div class="sidebar-bottom">
+                <span>LOKARO BEACH</span>
+                <small>Tourisme & Écotourisme</small>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <span class="dash-overline">ESPACE ADMINISTRATION</span>
+                    <h2>Tableau de bord</h2>
+                    <p>Bienvenue dans votre espace de gestion touristique.</p>
+                </div>
+
+                <span class="dash-date">2025 — 2026</span>
+            </header>
+
+            <div class="dashboard-filter">
+                <label for="dashboardYear">Année :</label>
+                <select id="dashboardYear">
+                    <option value="all">2025 et 2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                </select>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span>Visiteurs 2025</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h3 id="total2025">0</h3>
+                    <small>Année de référence</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span>Visiteurs 2026</span>
+                        <span class="stat-icon">♧</span>
+                    </div>
+                    <h3 id="total2026">0</h3>
+                    <small>Année actuelle</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span>Évolution</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h3 id="evolution">—</h3>
+                    <small>Comparaison annuelle</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span>Total visiteurs</span>
+                        <span class="stat-icon">◎</span>
+                    </div>
+                    <h3 id="totalGeneral">0</h3>
+                    <small>2025 + 2026</small>
+                </article>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <section class="dashboard-panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Évolution des visiteurs</h3>
+                            <p>Comparaison mensuelle des deux années</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-2025"></i> 2025</span>
+                        <span><i class="legend-2026"></i> 2026</span>
+                    </div>
+
+                    <div id="monthlyChart" class="monthly-chart"></div>
+                </section>
+
+                <section class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Origine des visiteurs</h3>
+                            <p>Répartition par catégorie</p>
+                        </div>
+                    </div>
+
+                    <div class="origin-stat">
+                        <div class="origin-icon">🇲🇬</div>
+                        <div>
+                            <span>Visiteurs malgaches</span>
+                            <strong id="totalMalagasy">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="origin-stat">
+                        <div class="origin-icon">🌍</div>
+                        <div>
+                            <span>Visiteurs étrangers</span>
+                            <strong id="totalForeign">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="origin-bar">
+                        <div id="originMalagasyBar"></div>
+                    </div>
+                    <div class="origin-legend">
+                        <span>Malgaches</span>
+                        <strong id="originMalagasyPercent">0%</strong>
+                    </div>
+                </section>
+
+            </div>
+
+            <section class="dashboard-panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Statistiques mensuelles</h3>
+                        <p>Données enregistrées par mois</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="visitor-table">
+                        <thead>
+                            <tr>
+                                <th>Mois</th>
+                                <th>2025</th>
+                                <th>2026</th>
+                                <th>Différence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitorTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <h3>Ajouter des statistiques</h3>
+                <p>Enregistrer les visiteurs par mois et par année.</p>
+
+                <form id="visitorForm" class="visitor-form">
+
+                    <div>
+                        <label for="visitorMonth">Mois</label>
+                        <select id="visitorMonth" required>
+                            <option value="0">Janvier</option>
+                            <option value="1">Février</option>
+                            <option value="2">Mars</option>
+                            <option value="3">Avril</option>
+                            <option value="4">Mai</option>
+                            <option value="5">Juin</option>
+                            <option value="6">Juillet</option>
+                            <option value="7">Août</option>
+                            <option value="8">Septembre</option>
+                            <option value="9">Octobre</option>
+                            <option value="10">Novembre</option>
+                            <option value="11">Décembre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="visitorYear">Année</label>
+                        <select id="visitorYear">
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="malagasyVisitors">Malgaches</label>
+                        <input type="number" id="malagasyVisitors"
+                               min="0" step="1" value="0" required>
+                    </div>
+
+                    <div>
+                        <label for="foreignVisitors">Étrangers</label>
+                        <input type="number" id="foreignVisitors"
+                               min="0" step="1" value="0" required>
+                    </div>
+
+                    <button type="submit" class="dashboard-submit">
+                        + Enregistrer
+                    </button>
+
+                </form>
+
+                <p id="dashboardMessage" aria-live="polite"></p>
+            </section>
+
+
+
+            <footer class="dashboard-footer">
+                © 2026 LOKARO BEACH — Tourisme & Écotourisme Communautaire
+            </footer>
+
+        </main>
+    </div>
+</section>
+
+
+<section class="data-sources">
+    <div class="sources-heading">
+        <span class="sources-tag">RÉFÉRENCES</span>
+        <h3>Sources des données</h3>
+        <p>Consultez les statistiques officielles utilisées pour ce tableau de bord.</p>
+    </div>
+
+    <div class="source-links">
+
+        <a href="https://www.mta.gov.mg/statistiques/"
+           target="_blank" rel="noopener noreferrer"
+           class="source-item">
+            <div class="source-icon">📊</div>
+            <div class="source-info">
+                <h4>Ministère du Tourisme</h4>
+                <p>Statistiques des arrivées touristiques 2025</p>
+                <span>Consulter la source officielle ↗</span>
+            </div>
+        </a>
+
+        <a href="https://instat.mg/documents/upload/main/TBE63_25_08_2026_compressed.pdf#page=38"
+           target="_blank" rel="noopener noreferrer"
+           class="source-item">
+            <div class="source-icon">📄</div>
+            <div class="source-info">
+                <h4>INSTAT Madagascar</h4>
+                <p>Tableau de bord économique — Secteur extérieur</p>
+                <span>Consulter le document PDF ↗</span>
+            </div>
+        </a>
+
+    </div>
+
+    <p class="source-note">
+        <strong>Note :</strong> Ces statistiques concernent les arrivées
+        nationales aux frontières de Madagascar. Elles ne représentent
+        pas directement le nombre de visiteurs de Lokaro.
+    </p>
+</section>
+
+
+        <!-- RESERVATION -->
+        <section class="section reservation" id="reservation">
+
+            <div class="section-heading">
+                <p class="eyebrow">VOTRE SÉJOUR</p>
+                <h2 data-i18n="reservationTitle">Préparez votre visite</h2>
+                <p data-i18n="reservationText">
+                    Contactez-nous pour organiser votre expérience à Lokaro.
+                </p>
+            </div>
+
+            <a href="#contact" class="btn-primary" data-i18n="contactUs">
+                Nous contacter
+            </a>
+
+        </section>
+
+
+       <section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-header">
+            <span class="section-subtitle">RESTONS EN CONTACT</span>
+            <h2 data-i18n="contactTitle">Contactez-nous</h2>
+            <p>
+                Une question ou envie de découvrir Lokaro ?
+                Notre équipe est disponible pour vous accompagner.
+            </p>
+        </div>
+
+        <div class="contact-content">
+
+            <div class="contact-info">
+
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h3>Notre localisation</h3>
+                        <p>Taolagnaro, commune Mandromondromotra, fkt HOVATRAHA, Madagascar</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>mbolarostin9@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h3>Téléphone / WhatsApp</h3>
+                        <p>0385865466</p>
+                    </div>
+                </div>
+
+                <a href="https://maps.app.goo.gl/6SqwPgY2dG1BayA39"
+                   target="_blank" class="map-button">
+                    Voir notre localisation →
+                </a>
+
+            </div>
+
+            <div class="contact-message">
+                <span class="message-decoration">LOKARO BEACH</span>
+                <h3>Vivez une expérience unique</h3>
+                <p>
+                    Découvrez la beauté naturelle de Lokaro
+                    et partagez des moments inoubliables
+                    avec la communauté locale.
+                </p>
+
+                <a href="#reservation" class="contact-button">
+                    Préparer ma visite →
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#accueil" class="logo">
+            LOKARO<span> BEACH</span>
+        </a>
+
+        <p data-i18n="footerText">
+            Un projet en collaboration avec la communauté locale.
+        </p>
+
+        <p>© 2026 LOKARO BEACH. Tous droits réservés.</p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
