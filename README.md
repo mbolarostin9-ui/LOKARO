@@ -1,6 +1,10 @@
 # 🌴 LOKARO BEACH
 ### Écotourisme communautaire à Taolagnaro – Madagascar
 
+<p align="center">
+  <img src="image/" width="100%">
+</p>
+
 ## 🌍 Présentation
 LOKARO BEACH est un projet web visant à promouvoir la destination touristique de Lokaro, à valoriser ses richesses naturelles et à encourager l'écotourisme communautaire.
 
