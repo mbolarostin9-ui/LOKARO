@@ -1,516 +1,891 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+/* =========================================
+   LOKARO BEACH — JAVASCRIPT
+   Menu | Langues | Dashboard | Réservation
+========================================= */
 
-    // =========================
-    // MENU MOBILE
-    // =========================
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.querySelector(".nav-links");
+"use strict";
 
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("active");
-        });
+/* =========================================
+   1. OUTILS GÉNÉRAUX
+========================================= */
 
-        document.querySelectorAll(".nav-links a").forEach(link => {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("active");
-            });
-        });
+const $ = (selector) => document.querySelector(selector);
+
+const WHATSAPP_NUMBER = "261385865466";
+const STORAGE_KEY = "lokaroTourismData";
+
+const months = [
+  "Janvier", "Février", "Mars", "Avril",
+  "Mai", "Juin", "Juillet", "Août",
+  "Septembre", "Octobre", "Novembre", "Décembre"
+];
+
+const $all = (selector) => document.querySelectorAll(selector);
+
+/* =========================================
+   2. MENU MOBILE
+========================================= */
+
+const menuToggle = $("#menuToggle");
+const navLinks = $("#navLinks");
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    navLinks.classList.toggle("open", !isOpen);
+  });
+
+  $all("#navLinks a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+/* =========================================
+   3. HEADER AU DÉFILEMENT
+========================================= */
+
+const header = $(".site-header");
+const backToTop = $(".back-to-top");
+
+function handleScroll() {
+  const scrolled = window.scrollY > 50;
+
+  if (header) {
+    header.classList.toggle("scrolled", scrolled);
+  }
+
+  if (backToTop) {
+    backToTop.classList.toggle("visible", window.scrollY > 400);
+  }
+}
+
+window.addEventListener("scroll", handleScroll);
+handleScroll();
+
+/* =========================================
+   4. TRADUCTION FR / EN / MG
+========================================= */
+
+const translations = {
+  fr: {
+    home: "Accueil",
+    discover: "Découvrir",
+    activities: "Activités",
+    gallery: "Galerie",
+    stats: "Statistiques",
+    contact: "Contact",
+    book: "Réserver",
+    heroEyebrow: "UNE DESTINATION EXCEPTIONNELLE À MADAGASCAR",
+    heroTitle: "Découvrez la beauté préservée de Lokaro",
+    heroDescription: "Entre mer turquoise, nature sauvage et traditions locales, vivez une expérience inoubliable au cœur de Lokaro.",
+    explore: "Explorer Lokaro",
+    bookNow: "Réserver maintenant",
+    scroll: "DÉFILER POUR DÉCOUVRIR",
+    welcome: "BIENVENUE À LOKARO",
+    discoverTitle: "Un paradis naturel à découvrir",
+    discoverText: "Découvrez un lieu unique où la beauté naturelle rencontre l'authenticité de la communauté locale.",
+    discoverExtra: "Prenez le temps d'explorer les paysages, de découvrir les activités locales et de partager une expérience respectueuse de l'environnement.",
+    discoverLink: "Découvrir nos activités",
+    factNature: "Nature préservée",
+    factCommunity: "Communauté locale",
+    factExperience: "Expérience authentique",
+    activitiesEyebrow: "EXPÉRIENCES À VIVRE",
+    activitiesTitle: "Explorez Lokaro autrement",
+    activitiesIntro: "Des expériences pour découvrir les paysages et la richesse naturelle de la région.",
+    excursion: "Excursion",
+    excursionText: "Explorez les paysages magnifiques de Lokaro.",
+    camping: "Camping",
+    campingText: "Profitez d'une expérience au cœur de la nature.",
+    pirogue: "Pirogue et guide",
+    pirogueText: "Découvrez les environs avec un guide local.",
+    learnMore: "En savoir plus ↗",
+    galleryEyebrow: "PHOTOS & VIDÉOS",
+    galleryTitle: "La beauté de Lokaro",
+    galleryIntro: "Quelques images pour vous donner envie de découvrir cette destination.",
+    reservationEyebrow: "VOTRE SÉJOUR",
+    reservationTitle: "Préparez votre visite à Lokaro",
+    reservationText: "Envoyez-nous votre demande pour organiser une expérience adaptée à vos envies.",
+    nameLabel: "Votre nom",
+    dateLabel: "Date souhaitée",
+    peopleLabel: "Nombre de personnes",
+    activityLabel: "Activité souhaitée",
+    sendBooking: "Envoyer la demande via WhatsApp",
+    bookingHint: "Votre demande sera préparée dans WhatsApp pour être envoyée.",
+    contactEyebrow: "RESTONS EN CONTACT",
+    contactTitle: "Parlons de votre prochaine visite",
+    contactIntro: "Une question ou envie de découvrir Lokaro ? Contactez-nous.",
+    locationTitle: "Localisation",
+    contactFeatureTitle: "Vivez une expérience unique",
+    contactFeatureText: "Découvrez la beauté naturelle de Lokaro et partagez des moments inoubliables avec la communauté locale.",
+    prepareVisit: "Préparer ma visite",
+    mapLink: "Voir la localisation sur la carte ↗",
+    footerText: "Un projet en collaboration avec la communauté locale."
+  },
+
+  en: {
+    home: "Home",
+    discover: "Discover",
+    activities: "Activities",
+    gallery: "Gallery",
+    stats: "Statistics",
+    contact: "Contact",
+    book: "Book now",
+    heroEyebrow: "AN EXCEPTIONAL DESTINATION IN MADAGASCAR",
+    heroTitle: "Discover the unspoiled beauty of Lokaro",
+    heroDescription: "Between turquoise waters, wild nature and local traditions, enjoy an unforgettable experience in Lokaro.",
+    explore: "Explore Lokaro",
+    bookNow: "Book now",
+    scroll: "SCROLL TO DISCOVER",
+    welcome: "WELCOME TO LOKARO",
+    discoverTitle: "A natural paradise to discover",
+    discoverText: "Discover a unique place where natural beauty meets the authenticity of the local community.",
+    discoverExtra: "Take time to explore the landscapes, discover local activities and enjoy an experience that respects the environment.",
+    discoverLink: "Discover our activities",
+    factNature: "Preserved nature",
+    factCommunity: "Local community",
+    factExperience: "Authentic experience",
+    activitiesEyebrow: "EXPERIENCES TO ENJOY",
+    activitiesTitle: "Explore Lokaro differently",
+    activitiesIntro: "Experiences to discover the landscapes and natural richness of the region.",
+    excursion: "Excursion",
+    excursionText: "Explore the beautiful landscapes of Lokaro.",
+    camping: "Camping",
+    campingText: "Enjoy an experience surrounded by nature.",
+    pirogue: "Canoe and guide",
+    pirogueText: "Discover the surroundings with a local guide.",
+    learnMore: "Learn more ↗",
+    galleryEyebrow: "PHOTOS & VIDEOS",
+    galleryTitle: "The beauty of Lokaro",
+    galleryIntro: "A few pictures to inspire you to discover this destination.",
+    reservationEyebrow: "YOUR STAY",
+    reservationTitle: "Plan your visit to Lokaro",
+    reservationText: "Send us your request to organize an experience suited to your wishes.",
+    nameLabel: "Your name",
+    dateLabel: "Preferred date",
+    peopleLabel: "Number of people",
+    activityLabel: "Preferred activity",
+    sendBooking: "Send request via WhatsApp",
+    bookingHint: "Your request will be prepared in WhatsApp for you to send.",
+    contactEyebrow: "KEEP IN TOUCH",
+    contactTitle: "Let's talk about your next visit",
+    contactIntro: "Have a question or want to discover Lokaro? Contact us.",
+    locationTitle: "Location",
+    contactFeatureTitle: "Enjoy a unique experience",
+    contactFeatureText: "Discover the natural beauty of Lokaro and share unforgettable moments with the local community.",
+    prepareVisit: "Plan my visit",
+    mapLink: "View location on the map ↗",
+    footerText: "A project in collaboration with the local community."
+  },
+
+  mg: {
+    home: "Fandraisana",
+    discover: "Hahafantatra",
+    activities: "Asa atao",
+    gallery: "Sary",
+    stats: "Antontan'isa",
+    contact: "Fifandraisana",
+    book: "Hamandrika",
+    heroEyebrow: "TOERANA MANOKANA ETO MADAGASIKARA",
+    heroTitle: "Fantaro ny hakanton'ny Lokaro mbola voajanahary",
+    heroDescription: "Eo anelanelan'ny ranomasina manga, ny zavaboary ary ny kolontsaina eo an-toerana, miaina traikefa tsy hay hadinoina ao Lokaro.",
+    explore: "Hitsidika an'i Lokaro",
+    bookNow: "Hamandrika izao",
+    scroll: "MIDINA HAHITA BEBE KOKOA",
+    welcome: "TONGASOA ETO LOKARO",
+    discoverTitle: "Toerana voajanahary mendrika ho fantatra",
+    discoverText: "Fantaro ny toerana iray miavaka izay ahitana ny hakanton'ny natiora sy ny fiaraha-miasa amin'ny vondrom-piarahamonina.",
+    discoverExtra: "Makà fotoana hijerena ny tontolo manodidina, hahafantarana ny asa atao ary hiainana traikefa manaja ny tontolo iainana.",
+    discoverLink: "Fantaro ny asa atao",
+    factNature: "Natiora voaaro",
+    factCommunity: "Vondrom-piarahamonina",
+    factExperience: "Traikefa tena izy",
+    activitiesEyebrow: "TRAikefa AZO IAINANA",
+    activitiesTitle: "Fantaro amin'ny fomba hafa i Lokaro",
+    activitiesIntro: "Traikefa hahafantarana ny tontolo sy ny harena voajanahary ao amin'ny faritra.",
+    excursion: "Fitsangatsanganana",
+    excursionText: "Tsidiho ny hakanton'ny tontolon'i Lokaro.",
+    camping: "Camping",
+    campingText: "Ankafizo ny fiainana eo anivon'ny natiora.",
+    pirogue: "Lakana sy mpitari-dalana",
+    pirogueText: "Fantaro ny manodidina miaraka amin'ny mpitari-dalana eo an-toerana.",
+    learnMore: "Hijery misimisy kokoa ↗",
+    galleryEyebrow: "SARY SY HORONANTSARY",
+    galleryTitle: "Ny hakanton'i Lokaro",
+    galleryIntro: "Ireto misy sary vitsivitsy mampahafantatra ity toerana ity.",
+    reservationEyebrow: "FITSIDIHANA",
+    reservationTitle: "Omano ny fitsidihanao an'i Lokaro",
+    reservationText: "Alefaso aminay ny fangatahanao mba handaminana ny fitsidihana mifanaraka amin'ny fanirianao.",
+    nameLabel: "Anaranao",
+    dateLabel: "Daty tianao",
+    peopleLabel: "Isan'ny olona",
+    activityLabel: "Asa tianao hatao",
+    sendBooking: "Handefa fangatahana amin'ny WhatsApp",
+    bookingHint: "Hamboarina ao amin'ny WhatsApp ny fangatahanao mba halefanao.",
+    contactEyebrow: "MIFANDRAISA AMINAY",
+    contactTitle: "Andao hiresaka momba ny fitsidihanao",
+    contactIntro: "Manana fanontaniana na te hahafantatra an'i Lokaro? Mifandraisa aminay.",
+    locationTitle: "Toerana",
+    contactFeatureTitle: "Miaina traikefa miavaka",
+    contactFeatureText: "Fantaro ny hakanton'ny natioran'i Lokaro ary zarao amin'ny vondrom-piarahamonina ny fotoana tsy hay hadinoina.",
+    prepareVisit: "Hanomana ny fitsidihako",
+    mapLink: "Hijery ny toerana amin'ny sarintany ↗",
+    footerText: "Tetikasa iarahana amin'ny vondrom-piarahamonina eo an-toerana."
+  }
+};
+
+function changeLanguage(language) {
+  const dictionary = translations[language] || translations.fr;
+
+  $all("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+
+    if (dictionary[key]) {
+      element.textContent = dictionary[key];
+    }
+  });
+
+  document.documentElement.lang = language;
+
+  try {
+    localStorage.setItem("lokaroLanguage", language);
+  } catch (error) {
+    console.warn("Impossible de sauvegarder la langue.", error);
+  }
+}
+
+const languageSelect = $("#language");
+
+if (languageSelect) {
+  let savedLanguage = "fr";
+
+  try {
+    savedLanguage = localStorage.getItem("lokaroLanguage") || "fr";
+  } catch (error) {
+    console.warn("Lecture de la langue impossible.", error);
+  }
+
+  languageSelect.value = savedLanguage;
+  changeLanguage(savedLanguage);
+
+  languageSelect.addEventListener("change", () => {
+    changeLanguage(languageSelect.value);
+  });
+}
+
+/* =========================================
+   5. ANNÉE DU FOOTER
+========================================= */
+
+const currentYear = $("#currentYear");
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
+
+/* =========================================
+   6. DATE MINIMUM DU FORMULAIRE
+========================================= */
+
+const bookingDate = $("#bookingDate");
+
+if (bookingDate) {
+  const today = new Date();
+  const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  bookingDate.min = localDate;
+}
+
+/* =========================================
+   7. FORMULAIRE DE RÉSERVATION WHATSAPP
+========================================= */
+
+const bookingForm = $("#bookingForm");
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = $("#bookingName")?.value.trim();
+    const date = $("#bookingDate")?.value;
+    const people = $("#bookingPeople")?.value;
+    const activity = $("#bookingActivity")?.value;
+
+    if (!name || !date || !people || !activity) {
+      alert("Veuillez remplir tous les champs.");
+      return;
     }
 
-    // =========================
-    // DASHBOARD LOCAL LOKARO
-    // =========================
-    const months = [
-        "Janvier", "Février", "Mars", "Avril",
-        "Mai", "Juin", "Juillet", "Août",
-        "Septembre", "Octobre", "Novembre", "Décembre"
-    ];
+    const message = [
+      "Bonjour LOKARO BEACH !",
+      "",
+      "Je souhaite organiser une visite.",
+      "",
+      `Nom : ${name}`,
+      `Date souhaitée : ${date}`,
+      `Nombre de personnes : ${people}`,
+      `Activité : ${activity}`,
+      "",
+      "Merci de me contacter pour les informations."
+    ].join("\n");
 
-    let visitorData = JSON.parse(
-        localStorage.getItem("lokaroVisitors")
-    ) || {
-        2025: Array.from({ length: 12 }, () => ({
-            malagasy: 0,
-            foreign: 0
-        })),
-        2026: Array.from({ length: 12 }, () => ({
-            malagasy: 0,
-            foreign: 0
-        }))
-    };
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    const visitorForm = document.getElementById("visitorForm");
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+}
 
-    function getTotal(year) {
-        return visitorData[year].reduce((sum, month) => {
-            return sum +
-                Number(month.malagasy || 0) +
-                Number(month.foreign || 0);
-        }, 0);
+/* =========================================
+   8. DONNÉES DU DASHBOARD
+========================================= */
+
+function createEmptyData() {
+  const data = {};
+
+  [2025, 2026].forEach((year) => {
+    data[year] = Array.from({ length: 12 }, () => ({
+      malagasy: 0,
+      foreign: 0
+    }));
+  });
+
+  return data;
+}
+
+function loadDashboardData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+      return createEmptyData();
     }
 
-    function renderDashboard() {
+    const parsed = JSON.parse(saved);
+    const cleanData = createEmptyData();
 
-        const total2025 = getTotal("2025");
-        const total2026 = getTotal("2026");
+    [2025, 2026].forEach((year) => {
+      if (!Array.isArray(parsed[year])) return;
 
-        const setText = (id, value) => {
-            const element = document.getElementById(id);
-            if (element) element.textContent = value;
+      parsed[year].slice(0, 12).forEach((item, index) => {
+        const malagasy = Number(item?.malagasy);
+        const foreign = Number(item?.foreign);
+
+        cleanData[year][index] = {
+          malagasy:
+            Number.isFinite(malagasy) && malagasy >= 0
+              ? Math.floor(malagasy)
+              : 0,
+
+          foreign:
+            Number.isFinite(foreign) && foreign >= 0
+              ? Math.floor(foreign)
+              : 0
         };
+      });
+    });
 
-        setText("total2025", total2025.toLocaleString("fr-FR"));
-        setText("total2026", total2026.toLocaleString("fr-FR"));
+    return cleanData;
+  } catch (error) {
+    console.error("Erreur de lecture des données :", error);
+    return createEmptyData();
+  }
+}
 
-        setText(
-            "totalGeneral",
-            (total2025 + total2026).toLocaleString("fr-FR")
-        );
+let dashboardData = loadDashboardData();
 
-        const evolution = document.getElementById("evolution");
+function saveDashboardData() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(dashboardData)
+    );
 
-        if (evolution) {
-            if (total2025 === 0) {
-                evolution.textContent = "N/A";
-            } else {
-                const percentage =
-                    ((total2026 - total2025) / total2025) * 100;
+    return true;
+  } catch (error) {
+    console.error("Erreur de sauvegarde :", error);
+    return false;
+  }
+}
 
-                evolution.textContent =
-                    (percentage > 0 ? "+" : "") +
-                    percentage.toFixed(1) + " %";
-            }
-        }
+/* =========================================
+   9. CALCULS DES STATISTIQUES
+========================================= */
 
-        // FILTRE PAR ANNEE
-        const selectedYear =
-            document.getElementById("dashboardYear")?.value || "all";
+function getMonthTotal(year, month) {
+  const item = dashboardData[year][month];
 
-        let malagasy = 0;
-        let foreign = 0;
+  return item.malagasy + item.foreign;
+}
 
-        ["2025", "2026"].forEach(year => {
+function getYearTotal(year) {
+  return dashboardData[year].reduce((sum, item) => {
+    return sum + item.malagasy + item.foreign;
+  }, 0);
+}
 
-            if (selectedYear !== "all" && selectedYear !== year) {
-                return;
-            }
+function getOriginTotals(years) {
+  let malagasy = 0;
+  let foreign = 0;
 
-            visitorData[year].forEach(item => {
-                malagasy += Number(item.malagasy || 0);
-                foreign += Number(item.foreign || 0);
-            });
-        });
+  years.forEach((year) => {
+    dashboardData[year].forEach((item) => {
+      malagasy += item.malagasy;
+      foreign += item.foreign;
+    });
+  });
 
-        setText("totalMalagasy", malagasy.toLocaleString("fr-FR"));
-        setText("totalForeign", foreign.toLocaleString("fr-FR"));
+  return { malagasy, foreign };
+}
 
-        const originTotal = malagasy + foreign;
+function formatNumber(number) {
+  return new Intl.NumberFormat("fr-FR").format(number);
+}
 
-        const originBar =
-            document.getElementById("originMalagasyBar");
+/* =========================================
+   10. AFFICHAGE DES CARTES
+========================================= */
 
-        if (originBar) {
-            originBar.style.width =
-                originTotal
-                    ? (malagasy / originTotal * 100) + "%"
-                    : "0%";
-        }
+function updateDashboardCards() {
+  const total2025 = getYearTotal(2025);
+  const total2026 = getYearTotal(2026);
+  const totalGeneral = total2025 + total2026;
 
-        setText(
-            "originMalagasyPercent",
-            originTotal
-                ? (malagasy / originTotal * 100).toFixed(1) + "%"
-                : "0%"
-        );
+  const selectedYear = $("#dashboardYear")?.value || "all";
 
-        // GRAPHIQUE MENSUEL LOKARO
-        const monthlyTotals = months.map((month, index) => ({
-            month,
-            a: visitorData[2025][index].malagasy +
-               visitorData[2025][index].foreign,
+  const total2025Element = $("#total2025");
+  const total2026Element = $("#total2026");
+  const totalGeneralElement = $("#totalGeneral");
+  const evolutionElement = $("#evolution");
 
-            b: visitorData[2026][index].malagasy +
-               visitorData[2026][index].foreign
-        }));
+  if (total2025Element) {
+    total2025Element.textContent = formatNumber(total2025);
+  }
 
-        const visibleValues = monthlyTotals.flatMap(item => {
+  if (total2026Element) {
+    total2026Element.textContent = formatNumber(total2026);
+  }
 
-            if (selectedYear === "2025") return [item.a];
-            if (selectedYear === "2026") return [item.b];
+  if (totalGeneralElement) {
+    const displayedTotal =
+      selectedYear === "2025" ? total2025 :
+      selectedYear === "2026" ? total2026 :
+      totalGeneral;
 
-            return [item.a, item.b];
-        });
+    totalGeneralElement.textContent = formatNumber(displayedTotal);
+  }
 
-        const maxValue = Math.max(1, ...visibleValues);
+  if (evolutionElement) {
+    if (total2025 === 0) {
+      evolutionElement.textContent = "—";
+    } else {
+      const difference =
+        ((total2026 - total2025) / total2025) * 100;
 
-        const chart = document.getElementById("monthlyChart");
+      evolutionElement.textContent =
+        `${difference > 0 ? "+" : ""}${difference.toFixed(1)}%`;
+    }
+  }
 
-        if (chart) {
-            chart.innerHTML = monthlyTotals.map(item => `
-                <div class="month-row">
+  const years =
+    selectedYear === "all"
+      ? [2025, 2026]
+      : [Number(selectedYear)];
 
-                    <span class="month-name">
-                        ${item.month}
-                    </span>
+  const origins = getOriginTotals(years);
+  const originTotal = origins.malagasy + origins.foreign;
 
-                    <div class="month-bars">
+  const malagasyElement = $("#totalMalagasy");
+  const foreignElement = $("#totalForeign");
+  const malagasyBar = $("#originMalagasyBar");
+  const malagasyPercent = $("#originMalagasyPercent");
 
-                        ${selectedYear !== "2026" ? `
-                            <div class="bar-track">
-                                <div class="bar bar-2025"
-                                    style="width:${item.a / maxValue * 100}%">
-                                </div>
-                            </div>
-                        ` : ""}
+  if (malagasyElement) {
+    malagasyElement.textContent = formatNumber(origins.malagasy);
+  }
 
-                        ${selectedYear !== "2025" ? `
-                            <div class="bar-track">
-                                <div class="bar bar-2026"
-                                    style="width:${item.b / maxValue * 100}%">
-                                </div>
-                            </div>
-                        ` : ""}
+  if (foreignElement) {
+    foreignElement.textContent = formatNumber(origins.foreign);
+  }
 
-                        <div class="bar-values">
-                            <span>2025 : ${item.a.toLocaleString("fr-FR")}</span>
-                            <span>2026 : ${item.b.toLocaleString("fr-FR")}</span>
-                        </div>
+  const percent = originTotal > 0
+    ? (origins.malagasy / originTotal) * 100
+    : 0;
 
-                    </div>
-                </div>
-            `).join("");
-        }
+  if (malagasyBar) {
+    malagasyBar.style.width = `${percent}%`;
+  }
 
-        // TABLEAU DES VISITEURS
-        const tbody =
-            document.getElementById("visitorTableBody");
+  if (malagasyPercent) {
+    malagasyPercent.textContent = `${percent.toFixed(1)}%`;
+  }
+}
 
-        if (tbody) {
-            tbody.innerHTML = monthlyTotals.map(item => `
-                <tr>
-                    <td>${item.month}</td>
-                    <td>${item.a.toLocaleString("fr-FR")}</td>
-                    <td>${item.b.toLocaleString("fr-FR")}</td>
-                    <td>
-                        ${(item.b - item.a > 0 ? "+" : "")}
-                        ${(item.b - item.a).toLocaleString("fr-FR")}
-                    </td>
-                </tr>
-            `).join("");
-        }
+/* =========================================
+   11. GRAPHIQUE MENSUEL
+========================================= */
+
+function renderMonthlyChart() {
+  const chart = $("#monthlyChart");
+
+  if (!chart) return;
+
+  const selectedYear = $("#dashboardYear")?.value || "all";
+
+  const values2025 = dashboardData[2025].map((item) => {
+    return item.malagasy + item.foreign;
+  });
+
+  const values2026 = dashboardData[2026].map((item) => {
+    return item.malagasy + item.foreign;
+  });
+
+  let maxValue = 0;
+
+  if (selectedYear === "2025") {
+    maxValue = Math.max(...values2025);
+  } else if (selectedYear === "2026") {
+    maxValue = Math.max(...values2026);
+  } else {
+    maxValue = Math.max(...values2025, ...values2026);
+  }
+
+  chart.innerHTML = "";
+
+  months.forEach((month, index) => {
+    const value2025 = values2025[index];
+    const value2026 = values2026[index];
+
+    const width2025 = maxValue > 0
+      ? (value2025 / maxValue) * 100
+      : 0;
+
+    const width2026 = maxValue > 0
+      ? (value2026 / maxValue) * 100
+      : 0;
+
+    const row = document.createElement("div");
+    row.className = "month-row";
+
+    const monthName = document.createElement("span");
+    monthName.className = "month-name";
+    monthName.textContent = month.slice(0, 3);
+
+    const bars = document.createElement("div");
+    bars.className = "month-bars";
+
+    if (selectedYear !== "2026") {
+      const track2025 = document.createElement("div");
+      track2025.className = "bar-track";
+
+      const bar2025 = document.createElement("div");
+      bar2025.className = "bar bar-2025";
+      bar2025.style.width = `${width2025}%`;
+
+      track2025.appendChild(bar2025);
+      bars.appendChild(track2025);
     }
 
-    // FORMULAIRE D'AJOUT DES VISITEURS
-    if (visitorForm) {
+    if (selectedYear !== "2025") {
+      const track2026 = document.createElement("div");
+      track2026.className = "bar-track";
 
-        visitorForm.addEventListener("submit", function (event) {
+      const bar2026 = document.createElement("div");
+      bar2026.className = "bar bar-2026";
+      bar2026.style.width = `${width2026}%`;
 
-            event.preventDefault();
-
-            const month = Number(
-                document.getElementById("visitorMonth")?.value
-            );
-
-            const year =
-                document.getElementById("visitorYear")?.value;
-
-            const malagasy = Number(
-                document.getElementById("malagasyVisitors")?.value
-            );
-
-            const foreign = Number(
-                document.getElementById("foreignVisitors")?.value
-            );
-
-            if (
-                !["2025", "2026"].includes(year) ||
-                !Number.isInteger(month) ||
-                month < 0 ||
-                month > 11 ||
-                !Number.isInteger(malagasy) ||
-                malagasy < 0 ||
-                !Number.isInteger(foreign) ||
-                foreign < 0
-            ) {
-                alert("Ampidiro ny antontanisa marina azafady.");
-                return;
-            }
-
-            visitorData[year][month] = {
-                malagasy,
-                foreign
-            };
-
-            localStorage.setItem(
-                "lokaroVisitors",
-                JSON.stringify(visitorData)
-            );
-
-            renderDashboard();
-
-            const message =
-                document.getElementById("dashboardMessage");
-
-            if (message) {
-                message.textContent =
-                    "Voatahiry soa aman-tsara ny antontanisa.";
-            }
-
-            visitorForm.reset();
-        });
+      track2026.appendChild(bar2026);
+      bars.appendChild(track2026);
     }
 
-    document.getElementById("dashboardYear")
-        ?.addEventListener("change", renderDashboard);
+    const values = document.createElement("div");
+    values.className = "bar-values";
 
-    renderDashboard();
+    values.textContent =
+      selectedYear === "2025"
+        ? `2025 : ${formatNumber(value2025)}`
+        : selectedYear === "2026"
+          ? `2026 : ${formatNumber(value2026)}`
+          : `2025 : ${formatNumber(value2025)} | 2026 : ${formatNumber(value2026)}`;
 
+    bars.appendChild(values);
 
-    // =========================
-    // STATISTIQUES NATIONALES MADAGASCAR
-    // Tsy antontanisa manokana momba an'i Lokaro.
-    // 2026: Janvier - Juin ihany.
-    // =========================
+    row.appendChild(monthName);
+    row.appendChild(bars);
 
-    const national2025 = [
-        30263, 17722, 15582, 32483,
-        29664, 25043, 35835, 30341,
-        31207, 26367, 24927, 31475
-    ];
+    chart.appendChild(row);
+  });
+}
 
-    const national2026 = [
-        30469, 22877, 17844,
-        27925, 27911, 24506,
-        null, null, null, null, null, null
-    ];
+/* =========================================
+   12. TABLEAU MENSUEL
+========================================= */
 
-    const nationalTotal2025 =
-        national2025.reduce((sum, value) => sum + value, 0);
+function renderVisitorTable() {
+  const tableBody = $("#visitorTableBody");
 
-    const nationalTotal2026 =
-        national2026.reduce((sum, value) => sum + (value || 0), 0);
+  if (!tableBody) return;
 
-    const nationalPeak = Math.max(...national2025);
+  tableBody.innerHTML = "";
 
-    const nationalPeakIndex =
-        national2025.indexOf(nationalPeak);
+  months.forEach((month, index) => {
+    const total2025 = getMonthTotal(2025, index);
+    const total2026 = getMonthTotal(2026, index);
+    const difference = total2026 - total2025;
 
-    const setNationalText = (id, value) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = value;
+    const row = document.createElement("tr");
+
+    const monthCell = document.createElement("td");
+    monthCell.textContent = month;
+
+    const cell2025 = document.createElement("td");
+    cell2025.textContent = formatNumber(total2025);
+
+    const cell2026 = document.createElement("td");
+    cell2026.textContent = formatNumber(total2026);
+
+    const differenceCell = document.createElement("td");
+    differenceCell.textContent =
+      `${difference > 0 ? "+" : ""}${formatNumber(difference)}`;
+
+    row.append(
+      monthCell,
+      cell2025,
+      cell2026,
+      differenceCell
+    );
+
+    tableBody.appendChild(row);
+  });
+}
+
+/* =========================================
+   13. ACTUALISATION DU DASHBOARD
+========================================= */
+
+function updateDashboard() {
+  updateDashboardCards();
+  renderMonthlyChart();
+  renderVisitorTable();
+}
+
+/* =========================================
+   14. AJOUTER DES STATISTIQUES
+========================================= */
+
+const visitorForm = $("#visitorForm");
+
+if (visitorForm) {
+  visitorForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const month = Number($("#visitorMonth")?.value);
+    const year = Number($("#visitorYear")?.value);
+
+    const malagasy = Number($("#malagasyVisitors")?.value);
+    const foreign = Number($("#foreignVisitors")?.value);
+
+    const message = $("#dashboardMessage");
+
+    if (
+      !Number.isInteger(month) ||
+      month < 0 ||
+      month > 11 ||
+      ![2025, 2026].includes(year) ||
+      !Number.isInteger(malagasy) ||
+      !Number.isInteger(foreign) ||
+      malagasy < 0 ||
+      foreign < 0
+    ) {
+      if (message) {
+        message.textContent = "Veuillez vérifier les données saisies.";
+      }
+      return;
+    }
+
+    dashboardData[year][month] = {
+      malagasy,
+      foreign
     };
 
-    setNationalText(
-        "nationalTotal2025",
-        nationalTotal2025.toLocaleString("fr-FR")
-    );
+    const saved = saveDashboardData();
 
-    setNationalText(
-        "nationalTotal2026",
-        nationalTotal2026.toLocaleString("fr-FR")
-    );
-
-    setNationalText(
-        "nationalPeakMonth",
-        `${months[nationalPeakIndex]} : ${nationalPeak.toLocaleString("fr-FR")}`
-    );
-
-    // GRAPHIQUE NATIONAL
-    const nationalChart =
-        document.getElementById("nationalMonthlyChart");
-
-    if (nationalChart) {
-
-        const nationalMax = Math.max(
-            ...national2025,
-            ...national2026.filter(v => v !== null)
-        );
-
-        nationalChart.innerHTML = months.map((month, index) => {
-
-            const value2025 = national2025[index];
-            const value2026 = national2026[index];
-
-            return `
-                <div class="month-row national-month-row">
-
-                    <span class="month-name">
-                        ${month}
-                    </span>
-
-                    <div class="month-bars">
-
-                        <div class="bar-track">
-                            <div class="bar bar-2025"
-                                style="width:${value2025 / nationalMax * 100}%">
-                            </div>
-                        </div>
-
-                        <div class="bar-track">
-
-                            ${value2026 === null
-                                ? `<span class="national-no-data">Tsy mbola misy angona</span>`
-                                : `<div class="bar bar-2026"
-                                    style="width:${value2026 / nationalMax * 100}%">
-                                   </div>`
-                            }
-
-                        </div>
-
-                        <div class="bar-values">
-                            <span>
-                                2025 : ${value2025.toLocaleString("fr-FR")}
-                            </span>
-
-                            <span>
-                                2026 : ${
-                                    value2026 === null
-                                        ? "—"
-                                        : value2026.toLocaleString("fr-FR")
-                                }
-                            </span>
-                        </div>
-
-                    </div>
-                </div>
-            `;
-        }).join("");
+    if (!saved) {
+      if (message) {
+        message.textContent = "Erreur : données non sauvegardées.";
+      }
+      return;
     }
 
+    updateDashboard();
 
-    // =========================
-    // TRADUCTIONS
-    // =========================
-
-    const translations = {
-
-        fr: {
-            home: "Accueil",
-            discover: "Découvrir",
-            activities: "Activités",
-            gallery: "Galerie",
-            contact: "Contact",
-            book: "Réserver",
-            subtitle: "UNE DESTINATION EXCEPTIONNELLE À MADAGASCAR",
-            heroTitle: "Découvrez la beauté préservée de Lokaro",
-            heroDescription: "Entre mer turquoise, nature sauvage et traditions locales, vivez une expérience inoubliable au cœur de Lokaro.",
-            explore: "Explorer Lokaro",
-            bookNow: "Réserver maintenant",
-            welcome: "BIENVENUE À LOKARO",
-            discoverTitle: "Un paradis naturel à découvrir",
-            discoverText: "Découvrez un lieu unique où la beauté naturelle rencontre l'authenticité de la communauté locale.",
-            activitiesTitle: "Nos activités",
-            excursion: "Excursion",
-            excursionText: "Explorez les paysages magnifiques de Lokaro.",
-            camping: "Camping",
-            campingText: "Profitez d'une expérience au cœur de la nature.",
-            pirogue: "Pirogue et guide",
-            pirogueText: "Découvrez les environs avec un guide local.",
-            galleryTitle: "La beauté de Lokaro",
-            reservationTitle: "Préparez votre visite",
-            reservationText: "Contactez-nous pour organiser votre expérience à Lokaro.",
-            contactUs: "Nous contacter",
-            contactTitle: "Contactez-nous",
-            footerText: "Un projet en collaboration avec la communauté locale."
-        },
-
-        en: {
-            home: "Home",
-            discover: "Discover",
-            activities: "Activities",
-            gallery: "Gallery",
-            contact: "Contact",
-            book: "Book now",
-            subtitle: "AN EXCEPTIONAL DESTINATION IN MADAGASCAR",
-            heroTitle: "Discover the preserved beauty of Lokaro",
-            heroDescription: "Between turquoise waters, wild nature and local traditions, enjoy an unforgettable experience in Lokaro.",
-            explore: "Explore Lokaro",
-            bookNow: "Book now",
-            welcome: "WELCOME TO LOKARO",
-            discoverTitle: "A natural paradise to discover",
-            discoverText: "Discover a unique place where natural beauty meets the authenticity of the local community.",
-            activitiesTitle: "Our activities",
-            excursion: "Excursion",
-            excursionText: "Explore the beautiful landscapes of Lokaro.",
-            camping: "Camping",
-            campingText: "Enjoy an experience in the heart of nature.",
-            pirogue: "Canoe and guide",
-            pirogueText: "Discover the surroundings with a local guide.",
-            galleryTitle: "The beauty of Lokaro",
-            reservationTitle: "Plan your visit",
-            reservationText: "Contact us to organize your Lokaro experience.",
-            contactUs: "Contact us",
-            contactTitle: "Get in touch",
-            footerText: "A project in collaboration with the local community."
-        },
-
-        mg: {
-            home: "Fandraisana",
-            discover: "Fantaro i Lokaro",
-            activities: "Hetsika",
-            gallery: "Galerie",
-            contact: "Fifandraisana",
-            book: "Famandrihana",
-            subtitle: "TOERANA MANOKANA ETO MADAGASIKARA",
-            heroTitle: "Fantaro ny hakanton'i Lokaro",
-            heroDescription: "Eo anelanelan'ny ranomasina manga, ny zavaboary ary ny kolontsaina, miaina traikefa tsy hay hadinoina eto Lokaro.",
-            explore: "Tsidiho i Lokaro",
-            bookNow: "Mamandrika izao",
-            welcome: "TONGASOA ETO LOKARO",
-            discoverTitle: "Paradisa voajanahary miavaka",
-            discoverText: "Toerana iray mampifandray ny hakanton'ny natiora sy ny fiainan'ny mponina.",
-            activitiesTitle: "Ireo hetsika",
-            excursion: "Fitsangatsanganana",
-            excursionText: "Tsidiho ireo toerana mahafinaritra eto Lokaro.",
-            camping: "Camping",
-            campingText: "Ankafizo ny fiainana eo anivon'ny natiora.",
-            pirogue: "Lakana sy mpitari-dalana",
-            pirogueText: "Fantaro ny manodidina miaraka amin'ny mpitari-dalana.",
-            galleryTitle: "Ny hakanton'i Lokaro",
-            reservationTitle: "Omano ny fitsidihanao",
-            reservationText: "Mifandraisa aminay handaminana ny fitsidihanao an'i Lokaro.",
-            contactUs: "Mifandraisa aminay",
-            contactTitle: "Fifandraisana",
-            footerText: "Tetikasa iarahana amin'ny vondrom-piarahamonina eo an-toerana."
-        }
-    };
-
-    // FONCTION DE TRADUCTION
-    function changeLanguage(lang) {
-
-        const selectedLanguage = translations[lang];
-
-        if (!selectedLanguage) {
-            console.error("Langue introuvable :", lang);
-            return;
-        }
-
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-
-            const key = element.getAttribute("data-i18n");
-
-            if (selectedLanguage[key] !== undefined) {
-
-                if (key === "heroTitle") {
-                    element.innerHTML = selectedLanguage[key]
-                        .replace("Lokaro", "<span>Lokaro</span>");
-                } else {
-                    element.textContent = selectedLanguage[key];
-                }
-            }
-        });
+    if (message) {
+      message.textContent =
+        `Données de ${months[month]} ${year} enregistrées.`;
     }
 
-    const languageSelect = document.getElementById("language");
+    visitorForm.reset();
 
-    if (languageSelect) {
-        languageSelect.addEventListener("change", function () {
-            changeLanguage(this.value);
-        });
-
-        changeLanguage(languageSelect.value || "fr");
+    if ($("#malagasyVisitors")) {
+      $("#malagasyVisitors").value = 0;
     }
 
+    if ($("#foreignVisitors")) {
+      $("#foreignVisitors").value = 0;
+    }
+  });
+}
+
+/* =========================================
+   15. FILTRE PAR ANNÉE
+========================================= */
+
+const dashboardYear = $("#dashboardYear");
+
+if (dashboardYear) {
+  dashboardYear.addEventListener("change", updateDashboard);
+}
+
+/* =========================================
+   16. EXPORTATION CSV
+========================================= */
+
+const exportCsvButton = $("#exportCsv");
+
+if (exportCsvButton) {
+  exportCsvButton.addEventListener("click", () => {
+    const rows = [
+      ["Mois", "Année", "Visiteurs malgaches", "Visiteurs étrangers", "Total"]
+    ];
+
+    [2025, 2026].forEach((year) => {
+      dashboardData[year].forEach((item, index) => {
+        rows.push([
+          months[index],
+          year,
+          item.malagasy,
+          item.foreign,
+          item.malagasy + item.foreign
+        ]);
+      });
+    });
+
+    const csvContent = rows
+      .map((row) => row.join(";"))
+      .join("\n");
+
+    const blob = new Blob(
+      ["\uFEFF" + csvContent],
+      { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "statistiques-lokaro.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+  });
+}
+
+/* =========================================
+   17. INITIALISATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateDashboard();
+
+  console.log("LOKARO BEACH : JavaScript chargé avec succès.");
+});
+
+
+
+// ==============================
+// LIGHTBOX GALERIE LOKARO
+// ==============================
+
+const galleryImages = document.querySelectorAll(".gallery-item img");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+const closeLightbox = document.getElementById("lightboxClose");
+const prevImage = document.getElementById("lightboxPrev");
+const nextImage = document.getElementById("lightboxNext");
+
+let currentImageIndex = 0;
+
+function showImage(index) {
+    currentImageIndex =
+        (index + galleryImages.length) % galleryImages.length;
+
+    const selectedImage = galleryImages[currentImageIndex];
+
+    lightboxImage.src = selectedImage.src;
+    lightboxImage.alt = selectedImage.alt;
+
+    const caption = selectedImage
+        .closest("figure")
+        .querySelector("figcaption");
+
+    lightboxCaption.textContent = caption
+        ? caption.textContent
+        : selectedImage.alt;
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// Mikitika sary
+galleryImages.forEach((img, index) => {
+    img.addEventListener("click", () => {
+        showImage(index);
+    });
+});
+
+// Sary manaraka
+nextImage.addEventListener("click", () => {
+    showImage(currentImageIndex + 1);
+});
+
+// Sary teo aloha
+prevImage.addEventListener("click", () => {
+    showImage(currentImageIndex - 1);
+});
+
+// Manidy
+function hideLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+closeLightbox.addEventListener("click", hideLightbox);
+
+// Mikitika ny fond mainty
+lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+        hideLightbox();
+    }
+});
+
+// Clavier
+document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") hideLightbox();
+    if (event.key === "ArrowRight") showImage(currentImageIndex + 1);
+    if (event.key === "ArrowLeft") showImage(currentImageIndex - 1);
 });
